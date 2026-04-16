@@ -1,0 +1,18 @@
+# Default hyperparameters for the MOT pipeline
+
+detection:
+  model: fasterrcnn_resnet50_fpn
+  weights: coco
+  confidence_threshold: 0.8
+  target_class: 1            # COCO label 1 = person
+
+tracker:
+  algorithm: sort
+  max_age: 1                 # frames before a lost track is removed
+  min_hits: 3                # detections before a track is confirmed
+  iou_threshold: 0.3         # minimum IoU for association
+
+dataset:
+  name: MOT17Det
+  sequence: MOT17-09
+  image_dir: train/MOT17-09/img1
